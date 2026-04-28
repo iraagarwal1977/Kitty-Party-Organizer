@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitty Party Picker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        form {
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .friend {
+            padding: 8px 0;
+        }
+
+        .hosted {
+            font-weight: bold;
+            color: green;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eaf7ea;
+            border: 1px solid #b6e0b6;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .nav-button {
+            margin-top: 20px;
+            background-color: #6c757d;
+        }
+
+        .nav-button:hover {
+            background-color: #5a6268;
+        }
+
+        .reset-button {
+            background-color: #dc3545;
+        }
+
+        .reset-button:hover {
+            background-color: #b02a37;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kitty Party Picker</h1>
+
+    <!-- ADD FRIEND -->
+    <h3>Add Friend</h3>
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Enter name" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- UPDATE HOSTED -->
+    <h3>Mark Hosted</h3>
+    <form action="/update" method="post">
+        {% for f in friends %}
+            <div class="friend">
+                <input type="checkbox" name="hosted" value="{{f[0]}}" {% if f[2]==1 %}checked{% endif %}>
+                
+                {% if f[2]==1 %}
+                    <span class="hosted">{{f[1]}}</span>
+                {% else %}
+                    {{f[1]}}
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Update</button>
+    </form>
+
+    <!-- PICK HOST -->
+    <h3>Select Next Host</h3>
+    <form action="/pick">
+        <button type="submit">Pick Next Host</button>
+    </form>
+
+    {% if picked %}
+        <div class="result">
+            Next Host: {{ picked }}
+        </div>
+    {% endif %}
+
+    <!-- NAVIGATION -->
+    <form action="/delete_page">
+        <button class="nav-button" type="submit">Manage Friends</button>
+    </form>
+
+    <!-- RESET -->
+    <form action="/reset">
+        <button class="reset-button" type="submit">Reset All</button>
+    </form>
+
+</div>
+
+</body>
+</html>

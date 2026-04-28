@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Friends</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .friend {
+            padding: 8px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b02a37;
+        }
+
+        .back-button {
+            background-color: #6c757d;
+            margin-top: 15px;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Manage Friends</h1>
+
+    <form action="/delete" method="post">
+        {% for f in friends %}
+            <div class="friend">
+                <input type="checkbox" name="delete" value="{{f[0]}}">
+                {{f[1]}}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Delete Selected</button>
+    </form>
+
+    <form action="/">
+        <button class="back-button" type="submit">Back to Main Page</button>
+    </form>
+
+</div>
+
+</body>
+</html>
